@@ -5,7 +5,7 @@ export async function GET(){
         const token =await getUserToken()
   
      const response = await fetch(
-          "https://ecommerce.routemisr.com/api/v1/cart",
+          `${process.env.NEXT_PUBLIC_API_URL}/cart`,
           {
             headers: {
               token:token! 

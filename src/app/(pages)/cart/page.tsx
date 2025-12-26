@@ -15,14 +15,13 @@ export default function Cart() {
         const [removingId, setremovingId] = useState<null|string>(null)
         const [isUpdating, setisUpdating] = useState<null|string>(null)
         const [isClearing, setisClearing] = useState<boolean>(false)
-        // if(typeof cartData?.data.products[0]?.product=='string' || cartData==null){getCart()}
-        useEffect(() => {
-    const shouldFetch = !cartData || typeof cartData?.data.products[0]?.product === 'string';
-    
-    if (shouldFetch) {
-      getCart();
-    }
-  }, [cartData, getCart]);
+  
+   useEffect(() => {
+          if((typeof cartData?.data.products[0]?.product=='string' || cartData==null) && !isLoading){
+            getCart()
+          }
+        }, [])
+
 
         async function removeCartItem(productId:string){
           const token =await getUserToken()
@@ -91,14 +90,14 @@ export default function Cart() {
 
 
 
-
-
+if (isLoading && !cartData) return <Loading />;
+// isLoading||  typeof cartData?.data.products[0]?.product=='string'? <Loading/>:
 
 
 
   return (
     <>
-    {isLoading||  typeof cartData?.data.products[0]?.product=='string'? <Loading/>:cartData?.numOfCartItems!>0? 
+    {cartData &&cartData?.numOfCartItems!>0? 
     
         <div className="container mx-auto py-6 px-6">
         <h1 className="text-3xl font-bold tracking-tight">Shopping Cart</h1>
