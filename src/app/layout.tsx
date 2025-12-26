@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
+import Navbar from "@/components/navbar/page";
+import { Toaster } from 'react-hot-toast';
+import Footer from "@/components/footer/page";
+import CartContextProvider from "./../components/addToCart/cartContext/cartContext";
+import WishListContextProvider from "@/components/addToWishList/context/wishListContext";
+import MySessionProvider from "@/components/MySessionProvider/mySessionProvider";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -27,7 +32,22 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+      
+           <MySessionProvider>
+           <WishListContextProvider>
+        <CartContextProvider>
+
+             <Navbar/>
+        <div className="container">
         {children}
+         <Toaster />
+        </div>
+        <Footer/>
+        </CartContextProvider>
+
+        </WishListContextProvider>
+        </MySessionProvider>
+       
       </body>
     </html>
   );
