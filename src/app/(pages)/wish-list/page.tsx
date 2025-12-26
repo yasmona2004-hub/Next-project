@@ -25,7 +25,7 @@ export default function WishList() {
         async function removeListItem(productId:string){
         const token =await getUserToken()
           setremovingId(productId)
-          const response = await fetch('https://ecommerce.routemisr.com/api/v1/wishlist/'+productId,
+          const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/wishlist/${productId}`,
             {
               method:'Delete',
               headers:{

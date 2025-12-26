@@ -18,9 +18,9 @@ import AddToWishList from '@/components/addToWishList/page';
 
 export default async function BrandId({params}:{params:Params}) {
   const {brandId}= await params
-  const res=await fetch('https://ecommerce.routemisr.com/api/v1/brands/'+brandId)
+  const res=await fetch(`${process.env.NEXT_PUBLIC_API_URL}/brands/`+brandId)
   const {data:brand}:{data:BrandI}= await res.json()
-  const productRes= await fetch(`https://ecommerce.routemisr.com/api/v1/products?brand=${brandId}`)
+  const productRes= await fetch(`${process.env.NEXT_PUBLIC_API_URL}1/products?brand=${brandId}`)
   const{data:products}:{data:ProductI[]}=await productRes.json()
   console.log(products);
  

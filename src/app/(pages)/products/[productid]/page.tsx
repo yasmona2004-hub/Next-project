@@ -18,7 +18,7 @@ import AddToCart from "@/components/addToCart/page";
 export default async function ProductDetails({ params }: { params: Params }) {
   const { productid } = await params;
   const res = await fetch(
-    "https://ecommerce.routemisr.com/api/v1/products/" + productid
+    `${process.env.NEXT_PUBLIC_API_URL}/products/${productid}`
   );
   const { data: product }: { data: ProductI } = await res.json();
   return (

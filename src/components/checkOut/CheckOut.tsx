@@ -58,7 +58,7 @@ export default function CheckOut({cartId}:{cartId:string}) {
         city: cityInput.current?.value,
         phone: phoneInput.current?.value,
     };
-    const response = await fetch(`https://ecommerce.routemisr.com/api/v1/addresses`, {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/addresses`, {
         method: 'POST',
         body: JSON.stringify(shippingAddress),
         headers: {

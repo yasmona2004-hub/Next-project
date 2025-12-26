@@ -27,7 +27,7 @@ export default function Cart() {
         async function removeCartItem(productId:string){
           const token =await getUserToken()
           setremovingId(productId)
-          const response = await fetch('https://ecommerce.routemisr.com/api/v1/cart/'+productId,
+          const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/cart/`+productId,
             {
               method:'Delete',
               headers:{
@@ -46,7 +46,7 @@ export default function Cart() {
           const token =await getUserToken()
 
           setisUpdating(productId)
-          const response = await fetch('https://ecommerce.routemisr.com/api/v1/cart/'+productId,
+          const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/cart/`+productId,
             {
               method:'PUT',
               body:JSON.stringify({count}) ,
@@ -67,7 +67,7 @@ export default function Cart() {
           const token =await getUserToken()
 
           setisClearing(true)
-          const response = await fetch('https://ecommerce.routemisr.com/api/v1/cart/',
+          const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/cart/`,
             {
               method:'DELETE',
               headers:{

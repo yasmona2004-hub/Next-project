@@ -8,7 +8,7 @@ import {
 import Image from 'next/image'
 import Link from 'next/link';
 export default async function Categories() {
-  const res= await fetch('https://ecommerce.routemisr.com/api/v1/categories')
+  const res= await fetch(`${process.env.NEXT_PUBLIC_API_URL}/categories`)
   const{data:categories}:{data:CategoryI[]}=  await res.json()
   
   return <>

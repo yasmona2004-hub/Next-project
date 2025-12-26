@@ -9,7 +9,7 @@ import { BrandI } from '@/interfaces'
 import Link from 'next/link'
 
 export default async function Brand() {
-    const res= await fetch('https://ecommerce.routemisr.com/api/v1/brands')
+    const res= await fetch(`${process.env.NEXT_PUBLIC_API_URL}/brands/`)
      const {data:brands}:{data:BrandI[]} =await res.json()
      
      

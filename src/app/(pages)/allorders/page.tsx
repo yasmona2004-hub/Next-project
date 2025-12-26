@@ -13,14 +13,14 @@ export default function AllOrders() {
             const token = await getUserToken()
             if (!token) return
 
-            const verifyResponse = await fetch(`https://ecommerce.routemisr.com/api/v1/auth/verifyToken`, {
+            const verifyResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/verifyToken`, {
                 headers: { token: token! }
             })
             const verifyData = await verifyResponse.json()
             
             const userId = verifyData.decoded?.id
 
-            const response = await fetch(`https://ecommerce.routemisr.com/api/v1/orders/user/${userId}`)
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/orders/user/${userId}`)
             const data:Order[] = await response.json()
             console.log(data);
             

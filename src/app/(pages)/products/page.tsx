@@ -16,7 +16,7 @@ import Footer from '@/components/footer/page';
 import AddToCart from '@/components/addToCart/page';
 import AddToWishList from '@/components/addToWishList/page';
 export default async function Products() {
-   const response= await    fetch('https://ecommerce.routemisr.com/api/v1/products')
+   const response= await    fetch(`${process.env.NEXT_PUBLIC_API_URL}/products`)
   const {data:Products}:{data:ProductI[]} =await response.json()
   
   
