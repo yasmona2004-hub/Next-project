@@ -113,7 +113,7 @@ export default function ResetPassword() {
     <div className="flex min-h-[75vh] items-center justify-center">
       <Card className="w-sm p-6">
         <h1 className="text-2xl font-bold text-center mb-4">
-          Reset Password
+          Reset Code
         </h1>
 
         {step === 1 && (
