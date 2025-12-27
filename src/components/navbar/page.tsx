@@ -30,7 +30,7 @@ export default function Navbar() {
  <nav className='bg-muted shadow font-semibold px-6 py-3 sticky top-0 z-50'>
   <div className="container  mx-auto">
   <div className=" flex items-center justify-between">
-  <h1 className='font-bold'> <Link href={'/'}> <span className='bg-black text-white py-1 px-3 font-bold rounded-lg'>S</span> ShopMart</Link></h1>
+  <h1 className='font-bold'> <Link href={'/'}> <span className='bg-black hidden md:inline text-white py-1 px-3 font-bold rounded-lg'>S</span> ShopMart</Link></h1>
    <NavigationMenu>
   <NavigationMenuList>
     <NavigationMenuItem >
@@ -51,7 +51,7 @@ export default function Navbar() {
   </NavigationMenuList>
 </NavigationMenu>
 <div className="flex gap-2">
-  {session.status=='authenticated'&&<h2>Hi {session.data.user.name}</h2>}
+  {/* {session.status=='authenticated'&&<h2>Hi {session.data.user.name}</h2>} */}
   <DropdownMenu>
   <DropdownMenuTrigger><User2Icon/></DropdownMenuTrigger>
   <DropdownMenuContent>
@@ -90,6 +90,7 @@ export default function Navbar() {
 
 
 </Link>
+
   </div>}
 
 </div>

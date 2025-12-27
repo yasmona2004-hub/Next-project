@@ -15,3 +15,4 @@ export async function GET(){
         const data:CartResponse = await response.json();
         return NextResponse.json(data)
 }
+

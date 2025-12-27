@@ -1,3 +1,4 @@
+
 'use client'
 import React, { useContext,useState,useEffect } from "react";
 import CheckOut from "@/components/checkOut/CheckOut";
@@ -16,12 +17,16 @@ export default function Cart() {
         const [isUpdating, setisUpdating] = useState<null|string>(null)
         const [isClearing, setisClearing] = useState<boolean>(false)
   
-   useEffect(() => {
-          if((typeof cartData?.data.products[0]?.product=='string' || cartData==null) && !isLoading){
-            getCart()
-          }
-        }, [])
 
+useEffect(() => {
+ 
+  const needsFetch = cartData === null || 
+    (cartData?.data?.products?.[0]?.product && typeof cartData.data.products[0].product === 'string')
+  
+  if (needsFetch) {
+    getCart()
+  }
+}, [cartData, getCart])
 
         async function removeCartItem(productId:string){
           const token =await getUserToken()
@@ -97,7 +102,7 @@ if (isLoading && !cartData) return <Loading />;
 
   return (
     <>
-    {cartData &&cartData?.numOfCartItems!>0? 
+     {isLoading||typeof cartData?.data.products[0]?.product=='string'?<Loading/> : cartData?.numOfCartItems ! > 0?
     
         <div className="container mx-auto py-6 px-6">
         <h1 className="text-3xl font-bold tracking-tight">Shopping Cart</h1>

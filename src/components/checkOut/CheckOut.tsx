@@ -22,32 +22,48 @@ export default function CheckOut({cartId}:{cartId:string}) {
     const cityInput=useRef<HTMLInputElement|null> (null)
     const phoneInput=useRef<HTMLInputElement|null> (null)
     
-      async function checkOutSession(){
-              const shippingAddress={
-                details:detailsInput.current?.value,
-                city:cityInput.current?.value,
-                phone:phoneInput.current?.value,
-              }
-              const token=await getUserToken()
-              const response =await fetch(`https://ecommerce.routemisr.com/api/v1/orders/checkout-session/${cartId}?url=http://localhost:3000`,
-                {
-                  method:'POST',
-                  body:JSON.stringify({shippingAddress}),
-                  headers:{
-                    token:token!,'content-type':'application/json'
-                  }
-                })
-              const data = await response.json()
-              console.log(data);
-              if(data.status=='success'){
-                window.location.href=data.session.url
-              }
-    
-    
-    
-    
-    
-              }
+
+    async function checkOutSession() {
+  const details = detailsInput.current?.value;
+  const city = cityInput.current?.value;
+  const phone = phoneInput.current?.value;
+
+  if (!details || !city || !phone) {
+    return toast.error("Please fill in all shipping details first!");
+  }
+
+  const shippingAddress = { details, city, phone };
+  const token = await getUserToken();
+
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/orders/checkout-session/${cartId}?url=${process.env.NEXT_URL}`,
+    {
+      method: 'POST',
+      body: JSON.stringify({ shippingAddress }),
+      headers: {
+        token: token!,
+        'content-type': 'application/json'
+      }
+    }
+  );
+
+  const data = await response.json();
+
+  if (data.status == 'success') {
+    window.location.href = data.session.url;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
 
 
       async function addAddress() {
@@ -73,18 +89,26 @@ export default function CheckOut({cartId}:{cartId:string}) {
 
 
 
-async function createCashOrder() {
-    setIsLoadingOrder(true)
-    const addressData = await addAddress();
-    const token= await getUserToken()
-    if (addressData.status === 'success') {
-        const shippingAddress = {
-            details: detailsInput.current?.value,
-            city: cityInput.current?.value,
-            phone: phoneInput.current?.value,
-        };
 
-        const response = await fetch(`https://ecommerce.routemisr.com/api/v1/orders/${cartId}`, {
+
+async function createCashOrder() {
+    const details = detailsInput.current?.value;
+    const city = cityInput.current?.value;
+    const phone = phoneInput.current?.value;
+
+    if (!details || !city || !phone) {
+        return toast.error("All fields are required!");
+    }
+
+    setIsLoadingOrder(true);
+    
+    const addressData = await addAddress();
+    const token = await getUserToken();
+
+    if (addressData?.status === 'success') {
+        const shippingAddress = { details, city, phone };
+
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/orders/${cartId}`, {
             method: 'POST',
             body: JSON.stringify({ shippingAddress }),
             headers: {
@@ -98,10 +122,13 @@ async function createCashOrder() {
             toast.success("Order Created Successfully!");
             window.location.href = '/allorders';
         }
-        
     }
-    setIsLoadingOrder(false)
+    
+    setIsLoadingOrder(false);
 }
+
+
+
 
 
 

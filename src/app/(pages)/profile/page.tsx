@@ -59,35 +59,35 @@ export default function Profile() {
 
     if (loading) return <Loading/>
 
-    return (
-        <div className="p-10 container mx-auto max-w-5xl">
+    return <>
+  <div className="p-10 container mx-auto max-w-5xl">
             <h1 className="text-3xl font-bold mb-8 text-accent-foreground">My Profile</h1>
-            
-      
-            <div className="mb-10 p-6 border rounded-2xl shadow-sm bg-white flex items-center gap-6">
+<div className="mb-10 p-6 border rounded-2xl shadow-sm bg-white flex flex-col md:flex-row items-center md:items-start gap-6">
 
     <div className="w-20 h-20 bg-gray-800 text-white rounded-full flex items-center justify-center text-3xl font-bold shadow-md shrink-0">
         {user?.name?.charAt(0).toUpperCase()}
     </div>
 
- 
-    <div className="flex-1">
-        <h2 className="text-xl font-bold text-gray-900">{user?.name || "User Name"}</h2>
-        <p className="text-gray-700 font-medium">{user?.email}</p>
+    <div className="flex-1 text-center md:text-left min-w-0 w-full">
+        <h2 className="text-xl font-bold text-gray-900 truncate">{user?.name || "User Name"}</h2>
+        <p className="text-gray-700 font-medium break-all md:break-normal">{user?.email}</p>
         <div className="mt-2 text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded inline-block">
             Verified Account
         </div> 
     </div>
 
-    
-    <div className='flex justify-end items-center gap-2'>
-      <Link href={'/allorders'}><Button>My Orders</Button></Link>
-         <Link href={'/change-password'}><Button className='bg-accent text-accent-foreground hover:bg-gray-200 '>Change Password</Button></Link>
+    <div className='flex flex-col sm:flex-row md:flex-col lg:flex-row justify-end items-center gap-2 w-full md:w-auto'>
+        <Link href={'/allorders'} className="w-full md:w-auto">
+            <Button className="w-full">My Orders</Button>
+        </Link>
+        <Link href={'/change-password'} className="w-full md:w-auto">
+            <Button className='bg-accent text-accent-foreground hover:bg-gray-200 w-full whitespace-nowrap'>
+                Change Password
+            </Button>
+        </Link>
     </div>
 </div>
-
-            
-            <div className="flex justify-between items-center mb-6">
+      <div className="flex justify-between items-center mb-6">
                 <h2 className="text-2xl font-bold text-accent-foreground">Saved Shipping Addresses</h2>
             </div>
 
@@ -128,5 +128,6 @@ export default function Profile() {
                 )}
             </div>
         </div>
-    )
+    
+    </>
 }
